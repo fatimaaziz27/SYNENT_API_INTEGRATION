@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search any city and see its current weather and forecast, using the Open-Meteo API.">
+  <title>Weather App – API Integration</title>
+  <link rel="icon" href="assets/icons/partly-day.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <img src="assets/icons/partly-day.svg" alt="" width="44" height="44">
+      <div>
+        <h1>Weather App</h1>
+        <p>Live weather for any city</p>
+      </div>
+    </header>
+
+    <main>
+      <form class="search" id="search-form" role="search" novalidate>
+        <label for="city-input" class="visually-hidden">City name</label>
+        <input type="text" id="city-input" name="city" placeholder="Search a city, e.g. Karachi"
+               maxlength="80" autocomplete="off" enterkeyhint="search">
+        <button type="submit" id="search-button">Search</button>
+      </form>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <p class="visually-hidden" id="announcer" aria-live="polite"></p>
+
+      <section class="card state" id="welcome">
+        <img src="assets/icons/partly-day.svg" alt="" width="96" height="96">
+        <h2>Where would you like to check?</h2>
+        <p>Type a city name above, or try one of these:</p>
+        <ul class="chips">
+          <li><button type="button" class="chip" data-city="Karachi">Karachi</button></li>
+          <li><button type="button" class="chip" data-city="London">London</button></li>
+          <li><button type="button" class="chip" data-city="Tokyo">Tokyo</button></li>
+        </ul>
+      </section>
+
+      <section class="card state" id="loading" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading weather…</p>
+      </section>
+
+      <section class="card state error" id="error" role="alert" hidden>
+        <h2>Something went wrong</h2>
+        <p id="error-message"></p>
+      </section>
+
+      <div class="results" id="results" hidden>
+        <section class="card current" aria-labelledby="city-name">
+          <div class="place">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/>
+              <circle cx="12" cy="9.5" r="2.5"/>
+            </svg>
+            <div>
+              <h2 id="city-name"></h2>
+              <p id="country-name"></p>
+            </div>
+          </div>
+          <div class="reading">
+            <div>
+              <p class="temperature" id="temperature"></p>
+              <p class="condition" id="condition"></p>
+              <p class="muted" id="high-low"></p>
+            </div>
+            <img id="weather-icon" src="assets/icons/unknown.svg" alt="" width="150" height="150">
+          </div>
+          <p class="muted" id="local-time"></p>
+        </section>
+
+        <dl class="details">
+          <div class="card detail"><dt>Feels like</dt><dd id="feels-like"></dd></div>
+          <div class="card detail"><dt>Humidity</dt><dd id="humidity"></dd></div>
+          <div class="card detail"><dt>Wind speed</dt><dd id="wind"></dd></div>
+        </dl>
+
+        <section class="card hourly" id="hourly-card" aria-labelledby="hourly-title">
+          <h2 id="hourly-title">Next hours</h2>
+          <ul id="hourly-list" tabindex="0" aria-labelledby="hourly-title"></ul>
+        </section>
+
+        <section class="card daily" id="daily-card" aria-labelledby="daily-title">
+          <h2 id="daily-title">Coming days</h2>
+          <ul id="daily-list"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0)</p>
+    </footer>
+  </div>
+</body>
+</html>
